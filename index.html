@@ -1,0 +1,1221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAS GUARD | Smart PNG Safety System</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --bg: #081321;
+    --panel: #111f30;
+    --panel2: #17283b;
+    --green: #21d99a;
+    --blue: #38a7ff;
+    --red: #ff5364;
+    --yellow: #ffc857;
+    --text: #f2f7fc;
+    --muted: #8ea1b8;
+    --border: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 30px 20px;
+    background: #0c1929;
+    border-right: 1px solid var(--border);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #687e96;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    color: #a9b8ca;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .25s;
+}
+
+nav a:hover,
+nav a.active {
+    background: rgba(33,217,154,.12);
+    color: var(--green);
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    background: var(--panel);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.connection-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--yellow);
+    border-radius: 50%;
+}
+
+.connection small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* MAIN */
+
+main {
+    margin-left: 255px;
+    padding: 30px 38px;
+    max-width: 1700px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 26px;
+    font-weight: 750;
+}
+
+header p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.header-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.clock {
+    color: #c3d1e1;
+    font-size: 13px;
+}
+
+.demo-badge {
+    padding: 9px 14px;
+    background: rgba(255,200,87,.12);
+    color: var(--yellow);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* WELCOME */
+
+.hero {
+    background:
+    radial-gradient(circle at 90% 20%, #237d65 0%, transparent 35%),
+    linear-gradient(120deg,#142a42,#123d3b);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 32px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.hero h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c0d5d3;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hero-icon {
+    font-size: 65px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+/* GENERAL CARDS */
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.overview {
+    grid-template-columns: repeat(4,1fr);
+    margin-bottom: 35px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: rgba(33,217,154,.4);
+    transform: translateY(-3px);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-value {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 15px 0 7px;
+}
+
+.card-info {
+    font-size: 11px;
+    color: #8296ac;
+}
+
+.green {
+    color: var(--green);
+}
+
+.red {
+    color: var(--red);
+}
+
+.blue {
+    color: var(--blue);
+}
+
+.yellow {
+    color: var(--yellow);
+}
+
+/* SECTION */
+
+.section {
+    margin-bottom: 38px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading span {
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+/* FLOOR CARDS */
+
+.floor-grid {
+    grid-template-columns: repeat(3,1fr);
+}
+
+.floor-card {
+    background: linear-gradient(145deg,#142439,#101e2e);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.floor-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(33,217,154,.35);
+}
+
+.floor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.floor-header h3 {
+    font-size: 16px;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.safe {
+    background: rgba(33,217,154,.13);
+    color: var(--green);
+}
+
+.danger {
+    background: rgba(255,83,100,.15);
+    color: var(--red);
+}
+
+.fault {
+    background: rgba(255,200,87,.15);
+    color: var(--yellow);
+}
+
+.building {
+    font-size: 34px;
+    margin: 24px 0 14px;
+}
+
+.sensor-name {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.gas-value {
+    font-size: 35px;
+    font-weight: 850;
+    margin: 9px 0 16px;
+}
+
+.progress {
+    height: 8px;
+    background: #26374a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 17px;
+}
+
+.progress div {
+    height: 100%;
+    width: 20%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: .5s;
+}
+
+.floor-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SENSORS */
+
+.sensor-grid {
+    grid-template-columns: repeat(3,1fr);
+}
+
+.sensor-icon {
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+.sensor-grid h3 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.sensor-grid p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* CHART */
+
+.chart-layout {
+    grid-template-columns: 2fr 1fr;
+}
+
+.chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+.chart-side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mini-stat {
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.mini-stat p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.mini-stat h3 {
+    margin-top: 10px;
+    font-size: 23px;
+}
+
+/* ALERTS */
+
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alert-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.alert-left {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.alert-symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(33,217,154,.12);
+    color: var(--green);
+}
+
+.alert-item.warning .alert-symbol {
+    background: rgba(255,83,100,.13);
+    color: var(--red);
+}
+
+.alert-item p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.alert-time {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #71849a;
+    border-top: 1px solid var(--border);
+    padding: 25px 10px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* BUTTON */
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: var(--green);
+    color: #071a18;
+    font-weight: 800;
+    font-size: 12px;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .overview {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .floor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .tagline {
+        margin-bottom: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .hero-icon {
+        font-size: 40px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:420px) {
+    .overview {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card-value {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">🛡 GAS <span>GUARD</span></div>
+
+    <p class="tagline">SMART SAFETY TECHNOLOGY</p>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#floors">▤ Floor Monitoring</a>
+        <a href="#sensors">◉ Sensors</a>
+        <a href="#analytics">▥ Analytics</a>
+        <a href="#alerts">⚠ Alert History</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <div class="connection-dot"></div>
+            <div>
+                <strong>ESP32 Device</strong>
+                <small id="connectionStatus">Demo Mode</small>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+<!-- MAIN DASHBOARD -->
+
+<main id="dashboard">
+
+    <header>
+        <div>
+            <h1>Monitoring Dashboard</h1>
+            <p>Smart PNG Gas Leak & Fire Safety System</p>
+        </div>
+
+        <div class="header-right">
+            <span class="clock" id="clock">--:--:--</span>
+            <span class="demo-badge">● DEMO MODE</span>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div>
+            <span class="hero-label">INTELLIGENT IOT MONITORING</span>
+            <h2>Welcome to GAS GUARD</h2>
+            <p>
+                Smart three-floor PNG gas monitoring and safety dashboard.
+                Monitor sensors, temperature and system alerts.
+            </p>
+        </div>
+        <div class="hero-icon">🛡️</div>
+    </section>
+
+    <!-- OVERVIEW -->
+
+    <section class="grid overview">
+
+        <div class="card">
+            <div class="card-label">Total Floors</div>
+            <div class="card-value">03</div>
+            <div class="card-info">Building monitoring</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Safe Floors</div>
+            <div class="card-value green" id="safeCount">3</div>
+            <div class="card-info">Normal readings</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Danger Floors</div>
+            <div class="card-value red" id="dangerCount">0</div>
+            <div class="card-info">Above configured limits</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Temperature</div>
+            <div class="card-value blue" id="temperature">28.0°C</div>
+            <div class="card-info">DHT11 sensor</div>
+        </div>
+
+    </section>
+
+    <!-- FLOORS -->
+
+    <section class="section" id="floors">
+
+        <div class="section-heading">
+            <h2>Three-Floor Monitoring</h2>
+            <span>MQ-4 SENSOR NETWORK</span>
+        </div>
+
+        <div class="grid floor-grid">
+
+            <div class="floor-card">
+                <div class="floor-header">
+                    <h3>Floor 01</h3>
+                    <span class="status safe" id="status0">SAFE</span>
+                </div>
+
+                <div class="building">🏢</div>
+
+                <div class="sensor-name">GAS SENSOR READING</div>
+
+                <div class="gas-value" id="gas0">850</div>
+
+                <div class="progress">
+                    <div id="bar0"></div>
+                </div>
+
+                <div class="floor-footer">
+                    <span>MQ-4 Sensor</span>
+                    <span>GPIO 34</span>
+                </div>
+            </div>
+
+            <div class="floor-card">
+                <div class="floor-header">
+                    <h3>Floor 02</h3>
+                    <span class="status safe" id="status1">SAFE</span>
+                </div>
+
+                <div class="building">🏢</div>
+
+                <div class="sensor-name">GAS SENSOR READING</div>
+
+                <div class="gas-value" id="gas1">920</div>
+
+                <div class="progress">
+                    <div id="bar1"></div>
+                </div>
+
+                <div class="floor-footer">
+                    <span>MQ-4 Sensor</span>
+                    <span>GPIO 35</span>
+                </div>
+            </div>
+
+            <div class="floor-card">
+                <div class="floor-header">
+                    <h3>Floor 03</h3>
+                    <span class="status safe" id="status2">SAFE</span>
+                </div>
+
+                <div class="building">🏢</div>
+
+                <div class="sensor-name">GAS SENSOR READING</div>
+
+                <div class="gas-value" id="gas2">780</div>
+
+                <div class="progress">
+                    <div id="bar2"></div>
+                </div>
+
+                <div class="floor-footer">
+                    <span>MQ-4 Sensor</span>
+                    <span>GPIO 32</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SENSOR INFORMATION -->
+
+    <section class="section" id="sensors">
+
+        <div class="section-heading">
+            <h2>Additional Sensor Monitoring</h2>
+            <span>LIVE SENSOR PANEL</span>
+        </div>
+
+        <div class="grid sensor-grid">
+
+            <div class="card">
+                <div class="sensor-icon">🌡️</div>
+                <div class="card-label">Temperature</div>
+                <h3 id="tempDetail" class="blue">28.0°C</h3>
+                <p>DHT11 | Floor 02 | Limit: 40°C</p>
+            </div>
+
+            <div class="card">
+                <div class="sensor-icon">⚖️</div>
+                <div class="card-label">Pressure Sensor</div>
+                <h3 id="pressure" class="yellow">CALIBRATING</h3>
+                <p>HX710B | Floor 02</p>
+            </div>
+
+            <div class="card">
+                <div class="sensor-icon">🔊</div>
+                <div class="card-label">Buzzer Status</div>
+                <h3 id="buzzer" class="green">OFF</h3>
+                <p>Shared alarm output</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section class="section" id="analytics">
+
+        <div class="section-heading">
+            <h2>Gas Sensor Analytics</h2>
+            <span>DEMO SENSOR HISTORY</span>
+        </div>
+
+        <div class="grid chart-layout">
+
+            <div class="chart-card">
+                <div class="chart-container">
+                    <canvas id="gasChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-side">
+
+                <div class="mini-stat">
+                    <p>Gas Threshold</p>
+                    <h3 class="yellow">2500 ADC</h3>
+                </div>
+
+                <div class="mini-stat">
+                    <p>Temperature Limit</p>
+                    <h3 class="blue">40°C</h3>
+                </div>
+
+                <div class="mini-stat">
+                    <p>Monitoring Interval</p>
+                    <h3 class="green">3 Seconds</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ALERT HISTORY -->
+
+    <section class="section" id="alerts">
+
+        <div class="section-heading">
+            <h2>System Alert History</h2>
+            <span id="alertCount">0 ALERTS</span>
+        </div>
+
+        <div class="alert-list" id="alertList">
+
+            <div class="alert-item">
+                <div class="alert-left">
+                    <div class="alert-symbol">✓</div>
+                    <div>
+                        <strong>System Initialized</strong>
+                        <p>Dashboard started in demonstration mode.</p>
+                    </div>
+                </div>
+                <span class="alert-time">SYSTEM</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <strong>GAS GUARD</strong> © 2026 | Smart PNG Gas Leak & Fire Safety System
+        <br>
+        Developed using ESP32, MQ-4, DHT11, HX710B, HTML, CSS & JavaScript
+        <br>
+        Government Polytechnic for Girls, Ahmedabad
+    </footer>
+
+</main>
+
+<script>
+
+// ==========================================
+// GAS GUARD - DASHBOARD JAVASCRIPT
+// ==========================================
+
+const GAS_THRESHOLD = 2500;
+const TEMP_THRESHOLD = 40;
+
+// DEMO DATA
+
+let gasValues = [850, 920, 780];
+let temperature = 28;
+let pressure = null;
+
+let history = [];
+let lastAlertSignature = "";
+
+// CLOCK
+
+function updateClock() {
+
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// CHART
+
+const chart = new Chart(
+    document.getElementById("gasChart"),
+    {
+        type: "line",
+
+        data: {
+            labels: [],
+
+            datasets: [
+                {
+                    label: "Floor 1",
+                    data: [],
+                    borderColor: "#21d99a",
+                    backgroundColor: "#21d99a22",
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: "Floor 2",
+                    data: [],
+                    borderColor: "#38a7ff",
+                    tension: 0.4
+                },
+                {
+                    label: "Floor 3",
+                    data: [],
+                    borderColor: "#ffc857",
+                    tension: 0.4
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#b9c9da"
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    ticks: {
+                        color: "#8ea1b8",
+                        maxTicksLimit: 6
+                    },
+                    grid: {
+                        color: "#ffffff0a"
+                    }
+                },
+
+                y: {
+                    min: 0,
+                    max: 4095,
+                    ticks: {
+                        color: "#8ea1b8"
+                    },
+                    grid: {
+                        color: "#ffffff0a"
+                    }
+                }
+            }
+        }
+    }
+);
+
+// FLOOR UPDATE
+
+function updateFloor(index, value, state) {
+
+    const status =
+        document.getElementById("status" + index);
+
+    const gas =
+        document.getElementById("gas" + index);
+
+    const bar =
+        document.getElementById("bar" + index);
+
+    gas.textContent = value;
+
+    bar.style.width =
+        Math.min(value / 4095 * 100, 100) + "%";
+
+    status.textContent = state;
+
+    status.className = "status " +
+        (state === "DANGER" ? "danger" :
+         state === "FAULT" ? "fault" : "safe");
+
+    bar.style.background =
+        state === "DANGER" ? "#ff5364" :
+        state === "FAULT" ? "#ffc857" : "#21d99a";
+}
+
+// ALERT HISTORY
+
+function addAlert(title, description, warning) {
+
+    const list = document.getElementById("alertList");
+
+    const item = document.createElement("div");
+
+    item.className =
+        warning ? "alert-item warning" : "alert-item";
+
+    const symbol = warning ? "!" : "✓";
+
+    const left = document.createElement("div");
+    left.className = "alert-left";
+
+    const icon = document.createElement("div");
+    icon.className = "alert-symbol";
+    icon.textContent = symbol;
+
+    const details = document.createElement("div");
+
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+
+    const descriptionText = document.createElement("p");
+    descriptionText.textContent = description;
+
+    details.append(strong, descriptionText);
+    left.append(icon, details);
+
+    const time = document.createElement("span");
+    time.className = "alert-time";
+    time.textContent = new Date().toLocaleTimeString();
+
+    item.append(left, time);
+
+    list.prepend(item);
+
+    while (list.children.length > 10) {
+        list.lastElementChild.remove();
+    }
+
+    document.getElementById("alertCount").textContent =
+        list.querySelectorAll(".warning").length + " ALERTS";
+}
+
+// DASHBOARD UPDATE
+
+function updateDashboard() {
+
+    let safe = 0;
+    let danger = 0;
+
+    let alertParts = [];
+
+    for (let i = 0; i < 3; i++) {
+
+        const gasDanger = gasValues[i] >= GAS_THRESHOLD;
+
+        const tempDanger = i === 1 &&
+                           temperature >= TEMP_THRESHOLD;
+
+        const isDanger = gasDanger || tempDanger;
+
+        const state = isDanger ? "DANGER" : "SAFE";
+
+        updateFloor(i, gasValues[i], state);
+
+        if (isDanger) {
+
+            danger++;
+
+            if (gasDanger) {
+                alertParts.push("Floor " + (i + 1) + " gas");
+            }
+
+            if (tempDanger) {
+                alertParts.push("Floor 2 temperature");
+            }
+
+        } else {
+            safe++;
+        }
+    }
+
+    document.getElementById("safeCount").textContent = safe;
+
+    document.getElementById("dangerCount").textContent = danger;
+
+    document.getElementById("temperature").textContent =
+        temperature.toFixed(1) + "°C";
+
+    document.getElementById("tempDetail").textContent =
+        temperature.toFixed(1) + "°C";
+
+    document.getElementById("pressure").textContent =
+        pressure === null ? "CALIBRATING" : pressure;
+
+    document.getElementById("buzzer").textContent =
+        danger > 0 ? "ACTIVE" : "OFF";
+
+    document.getElementById("buzzer").className =
+        danger > 0 ? "red" : "green";
+
+    // Avoid repeated alerts for unchanged conditions
+
+    const signature = alertParts.join(", ");
+
+    if (signature !== lastAlertSignature) {
+
+        if (signature) {
+            addAlert(
+                "SIMULATED DANGER ALERT",
+                signature + " above configured threshold.",
+                true
+            );
+        } else if (lastAlertSignature !== "") {
+            addAlert(
+                "System Status Updated",
+                "Simulated readings returned below thresholds.",
+                false
+            );
+        }
+
+        lastAlertSignature = signature;
+    }
+}
+
+// CHART UPDATE
+
+function updateChart() {
+
+    chart.data.labels.push(
+        new Date().toLocaleTimeString()
+    );
+
+    for (let i = 0; i < 3; i++) {
+
+        chart.data.datasets[i].data.push(
+            gasValues[i]
+        );
+    }
+
+    if (chart.data.labels.length > 15) {
+
+        chart.data.labels.shift();
+
+        for (let i = 0; i < 3; i++) {
+            chart.data.datasets[i].data.shift();
+        }
+    }
+
+    chart.update("none");
+}
+
+// DEMONSTRATION SENSOR SIMULATION
+
+function simulateSensors() {
+
+    for (let i = 0; i < 3; i++) {
+
+        gasValues[i] =
+            Math.floor(700 + Math.random() * 700);
+    }
+
+    temperature =
+        26 + Math.random() * 8;
+
+    updateDashboard();
+    updateChart();
+}
+
+// INITIALIZATION
+
+updateDashboard();
+updateChart();
+
+addAlert(
+    "Dashboard Initialized",
+    "GAS GUARD demonstration monitoring started.",
+    false
+);
+
+// Refresh every 3 seconds
+
+setInterval(simulateSensors, 3000);
+
+</script>
+
+</body>
+</html>
